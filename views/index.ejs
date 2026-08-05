@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Feedback Form</title>
+
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h2>📝 Student Feedback Form</h2>
+
+      <form action="/submit" method="POST" onsubmit="return validateForm();">
+        <label>Name</label>
+        <input type="text" name="name" placeholder="Enter your name" required />
+
+        <label>Email</label>
+        <input
+          type="email"
+          name="email"
+          placeholder="Enter your email"
+          required
+        />
+        <label>Phone Number</label>
+        <input
+          type="tel"
+          name="phone"
+          placeholder="Enter your phone number"
+          required
+        />
+        <label>Department</label>
+
+        <select name="department" required>
+          <option value="">Select Department</option>
+          <option value="Information Science and Engineering">
+            Information Science and Engineering
+          </option>
+          <option value="Computer Science and Engineering">
+            Computer Science and Engineering
+          </option>
+          <option value="Electronics and Communication Engineering">
+            Electronics and Communication Engineering
+          </option>
+          <option value="Mechanical Engineering">Mechanical Engineering</option>
+          <option value="Civil Engineering">Civil Engineering</option>
+        </select>
+
+        <label>Feedback</label>
+        <textarea
+          name="message"
+          rows="5"
+          placeholder="Share your feedback here..."
+          required
+        ></textarea>
+
+        <button type="submit">Submit</button>
+      </form>
+    </div>
+    <script>
+      function validateForm() {
+        const name = document.getElementsByName("name")[0].value.trim();
+        const email = document.getElementsByName("email")[0].value.trim();
+        const phone = document.getElementsByName("phone")[0].value.trim();
+        const department = document.getElementsByName("department")[0].value;
+        const feedback = document.getElementsByName("message")[0].value.trim();
+
+        const namePattern = /^[A-Za-z ]+$/;
+        const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[A-Za-z]{2,}$/;
+        const phonePattern = /^[0-9]{10}$/;
+
+        if (!namePattern.test(name)) {
+          alert("Name should contain only letters.");
+          return false;
+        }
+
+        if (!emailPattern.test(email)) {
+          alert("Enter a valid email address.");
+          return false;
+        }
+
+        if (!phonePattern.test(phone)) {
+          alert("Phone number must contain exactly 10 digits.");
+          return false;
+        }
+
+        if (department === "") {
+          alert("Please select your department.");
+          return false;
+        }
+
+        if (feedback.length < 15) {
+          alert("Feedback should be at least 15 characters.");
+          return false;
+        }
+
+        return true;
+      }
+    </script>
+  </body>
+</html>
